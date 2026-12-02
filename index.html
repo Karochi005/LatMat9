@@ -1,0 +1,1606 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Soal ASAS Matematika Kelas IX — SMP Negeri 14 Baubau</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: radial-gradient(circle at top left, #1e293b 0%, #0f172a 55%, #020617 100%);
+      margin: 0;
+      padding: 0;
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    h1, h2, h3, .font-heading {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    /* Bingkai Utama 9:16 Portrait */
+    .phone-frame {
+      width: 100vw;
+      height: 100dvh;
+      background-color: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Pada layar tablet/desktop, kunci rasio tepat 9:16 dengan bingkai elegan */
+    @media (min-width: 480px) {
+      body {
+        padding: 16px;
+      }
+      .phone-frame {
+        height: min(94dvh, 840px);
+        width: auto;
+        aspect-ratio: 9 / 16;
+        max-width: 450px;
+        border-radius: 32px;
+        box-shadow:
+          0 25px 60px -12px rgba(0, 0, 0, 0.65),
+          0 0 0 8px rgba(30, 41, 59, 0.85),
+          0 0 0 10px rgba(148, 163, 184, 0.25);
+      }
+    }
+
+    /* Custom Scrollbar halus di dalam area soal */
+    .custom-scroll::-webkit-scrollbar {
+      width: 5px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+
+    /* Animasi transisi soal */
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-slide {
+      animation: fadeSlideIn 0.24s ease-out forwards;
+    }
+
+    /* Notasi pecahan matematika yang rapi */
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      vertical-align: middle;
+      text-align: center;
+      font-size: 0.88em;
+      line-height: 1.05;
+      margin: 0 2px;
+    }
+    .frac > span:first-child {
+      border-bottom: 1.5px solid currentColor;
+      padding: 0 3px 1px;
+    }
+    .frac > span:last-child {
+      padding: 1px 3px 0;
+    }
+
+    /* Styling kotak pembahasan */
+    .math-step {
+      background: #fffbeb;
+      border-left: 3.5px solid #f59e0b;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Container Utama Rasio 9:16 Portrait -->
+  <main id="appFrame" class="phone-frame select-none sm:select-auto">
+
+    <!-- Top Header -->
+    <header class="bg-gradient-to-r from-blue-700 via-blue-600 to-indigo-700 text-white px-4 pt-3.5 pb-3 shadow-md z-10 shrink-0">
+      <div class="flex items-center justify-between gap-2">
+        <div class="min-w-0">
+          <div class="flex items-center gap-1.5">
+            <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <p class="text-[11px] font-medium text-blue-100 truncate">SMP Negeri 14 Baubau • Ganjil 2026/2027</p>
+          </div>
+          <h1 class="text-sm sm:text-base font-bold tracking-tight truncate">ASAS Matematika Kelas IX</h1>
+        </div>
+
+        <!-- Tombol Daftar Soal & Skor -->
+        <button
+          id="openGridBtn"
+          type="button"
+          class="flex items-center gap-1.5 bg-white/15 hover:bg-white/25 active:scale-95 transition text-white text-xs font-semibold px-3 py-2 rounded-xl border border-white/20 shrink-0"
+          title="Daftar Nomor Soal"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+          </svg>
+          <span id="headerCounter">1/30</span>
+        </button>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="mt-2.5 w-full bg-blue-950/40 h-1.5 rounded-full overflow-hidden">
+        <div id="progressBar" class="bg-amber-400 h-full rounded-full transition-all duration-300" style="width: 3.33%"></div>
+      </div>
+    </header>
+
+    <!-- Sub-bar Info Soal & Skor Mini -->
+    <div class="bg-white border-b border-slate-200 px-4 py-2 flex items-center justify-between text-xs shrink-0">
+      <div class="flex items-center gap-2">
+        <span id="badgeType" class="px-2.5 py-0.5 rounded-full font-bold bg-blue-100 text-blue-700">
+          PG No. 1
+        </span>
+        <span id="questionProgressText" class="text-slate-500 font-medium">Soal 1 dari 30</span>
+      </div>
+      <div class="flex items-center gap-1.5 text-slate-600 font-semibold bg-slate-100 px-2.5 py-0.5 rounded-full">
+        <span class="text-emerald-600">✓</span>
+        <span id="miniScore">Skor PG: 0/25</span>
+      </div>
+    </div>
+
+    <!-- Area Konten Soal (Scrollable di dalam bingkai 9:16) -->
+    <div id="questionScrollArea" class="flex-1 overflow-y-auto custom-scroll px-4 py-4 space-y-4">
+      <div id="questionCard" class="animate-slide space-y-4">
+        <!-- Konten soal dirender secara dinamis oleh JavaScript -->
+      </div>
+    </div>
+
+    <!-- Footer Navigasi Tetap di Bawah Bingkai 9:16 -->
+    <footer class="bg-white border-t border-slate-200 px-4 py-3 shrink-0 z-10">
+      <div class="flex items-center justify-between gap-2.5">
+        <button
+          id="prevBtn"
+          type="button"
+          class="flex-1 flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl font-semibold text-sm border border-slate-300 text-slate-700 bg-white hover:bg-slate-50 active:scale-95 disabled:opacity-40 disabled:pointer-events-none transition"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+          </svg>
+          Sebelumnya
+        </button>
+
+        <button
+          id="nextBtn"
+          type="button"
+          class="flex-1 flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl font-semibold text-sm bg-blue-600 hover:bg-blue-700 text-white shadow-sm active:scale-95 transition"
+        >
+          <span id="nextBtnLabel">Selanjutnya</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+          </svg>
+        </button>
+      </div>
+    </footer>
+
+    <!-- Modal / Drawer Daftar Nomor Soal & Ringkasan Skor -->
+    <div
+      id="gridModal"
+      class="absolute inset-0 bg-slate-900/60 backdrop-blur-xs z-30 hidden flex-col justify-end transition-opacity"
+    >
+      <div class="bg-white rounded-t-3xl p-5 max-h-[85%] flex flex-col shadow-2xl animate-slide">
+        <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+          <div>
+            <h2 class="text-base font-bold text-slate-800">Navigasi Nomor Soal</h2>
+            <p class="text-xs text-slate-500">Pilih nomor untuk langsung melompat ke soal</p>
+          </div>
+          <button
+            id="closeGridBtn"
+            type="button"
+            class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 font-bold"
+          >
+            ✕
+          </button>
+        </div>
+
+        <!-- Ringkasan Skor & Legenda -->
+        <div class="mt-3 bg-gradient-to-r from-blue-50 to-indigo-50 border border-blue-100 rounded-2xl p-3 flex items-center justify-between">
+          <div>
+            <p class="text-[11px] font-semibold text-blue-700 uppercase tracking-wider">Skor Pilihan Ganda</p>
+            <p id="modalScoreText" class="text-lg font-extrabold text-slate-800">0 Benar <span class="text-xs font-normal text-slate-500">dari 25 soal</span></p>
+          </div>
+          <button
+            id="resetAllBtn"
+            type="button"
+            class="text-xs font-semibold px-3 py-2 rounded-xl bg-white border border-rose-200 text-rose-600 hover:bg-rose-50 active:scale-95 transition shadow-2xs"
+          >
+            Ulangi Latihan
+          </button>
+        </div>
+
+        <div class="flex items-center gap-3 text-[11px] text-slate-500 mt-3 mb-2">
+          <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-xs bg-emerald-500 inline-block"></span> Benar</span>
+          <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-xs bg-rose-500 inline-block"></span> Salah</span>
+          <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-xs bg-amber-400 inline-block"></span> Dibuka</span>
+          <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-xs bg-slate-200 inline-block"></span> Belum</span>
+        </div>
+
+        <!-- Grid Nomor 1 - 30 -->
+        <div class="overflow-y-auto custom-scroll pr-1 space-y-3 pb-2">
+          <div>
+            <p class="text-xs font-bold text-slate-600 mb-2">Pilihan Ganda (No. 1 – 25)</p>
+            <div id="pgGridContainer" class="grid grid-cols-5 gap-2"></div>
+          </div>
+          <div>
+            <p class="text-xs font-bold text-slate-600 mb-2">Soal Uraian (No. 26 – 30)</p>
+            <div id="uraianGridContainer" class="grid grid-cols-5 gap-2"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal Ringkasan Akhir (Saat Selesai Soal ke-30) -->
+    <div
+      id="summaryModal"
+      class="absolute inset-0 bg-slate-900/65 backdrop-blur-xs z-40 hidden items-center justify-center p-5"
+    >
+      <div class="bg-white rounded-3xl p-6 w-full max-w-sm text-center shadow-2xl animate-slide space-y-4">
+        <div class="w-16 h-16 rounded-2xl bg-emerald-100 text-emerald-600 mx-auto flex items-center justify-center text-3xl shadow-inner">
+          🎓
+        </div>
+        <div>
+          <h2 class="text-lg font-extrabold text-slate-800">Latihan Selesai!</h2>
+          <p class="text-xs text-slate-500 mt-1">ASAS Matematika Kelas IX • SMPN 14 Baubau</p>
+        </div>
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-1">
+          <p class="text-xs font-medium text-slate-500">Hasil Pilihan Ganda (25 Soal)</p>
+          <p id="finalScoreValue" class="text-3xl font-extrabold text-blue-600">0 / 25</p>
+          <p id="finalGradeText" class="text-xs font-semibold text-emerald-600">Nilai PG: 0</p>
+        </div>
+        <p class="text-xs text-slate-500 leading-relaxed">
+          Pastikan kamu juga telah memeriksa pembahasan pada soal Uraian No. 1–5 (Soal 26–30).
+        </p>
+        <div class="flex flex-col gap-2 pt-1">
+          <button
+            id="closeSummaryBtn"
+            type="button"
+            class="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm transition"
+          >
+            Kembali ke Soal
+          </button>
+          <button
+            id="restartFromSummaryBtn"
+            type="button"
+            class="w-full py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm transition"
+          >
+            Ulangi Dari Awal
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Custom Toast Notification (Pengganti alert) -->
+    <div
+      id="toastMsg"
+      class="pointer-events-none absolute top-20 left-1/2 -translate-x-1/2 bg-slate-800 text-white text-xs font-medium px-4 py-2 rounded-full shadow-lg opacity-0 transition-opacity duration-200 z-50 whitespace-nowrap"
+    >
+      Pesan notifikasi
+    </div>
+
+  </main>
+
+  <script>
+    /**
+     * Kumpulan Ilustrasi Geometris SVG Akurat untuk Soal ASAS Matematika Kelas IX
+     */
+    const SVG_ASSETS = {
+      // PG No. 8: Jaring-jaring balok (i), (ii), (iii), (iv)
+      // (i) dan (iii) adalah jaring-jaring balok valid; (ii) dan (iv) tidak valid (tutup menumpuk / tidak menutup)
+      pg8: `
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3">
+          <svg viewBox="0 0 360 225" class="w-full h-auto max-h-52 mx-auto" role="img" aria-label="Empat rangkaian enam persegi panjang">
+            <!-- (i) Valid: Pola 1-4-1 -->
+            <g transform="translate(12, 10)">
+              <rect x="0" y="0" width="38" height="28" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+              <rect x="0" y="28" width="38" height="20" fill="#e0f2fe" stroke="#1e293b" stroke-width="2"/>
+              <rect x="38" y="28" width="28" height="20" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+              <rect x="66" y="28" width="38" height="20" fill="#e0f2fe" stroke="#1e293b" stroke-width="2"/>
+              <rect x="104" y="28" width="28" height="20" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+              <rect x="66" y="48" width="38" height="28" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+              <text x="66" y="93" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">(i)</text>
+            </g>
+
+            <!-- (ii) Tidak Valid: Dua sisi tutup berada di sisi atas yang sama (menumpuk) -->
+            <g transform="translate(195, 10)">
+              <rect x="0" y="0" width="38" height="24" fill="#fee2e2" stroke="#1e293b" stroke-width="2"/>
+              <rect x="0" y="24" width="38" height="24" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+              <rect x="0" y="48" width="38" height="20" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+              <rect x="38" y="48" width="28" height="20" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+              <rect x="66" y="48" width="38" height="20" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+              <rect x="104" y="48" width="28" height="20" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+              <text x="66" y="93" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">(ii)</text>
+            </g>
+
+            <!-- (iii) Valid: Pola 1-4-1 variasi posisi -->
+            <g transform="translate(12, 118)">
+              <rect x="38" y="0" width="28" height="28" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+              <rect x="0" y="28" width="38" height="20" fill="#e0f2fe" stroke="#1e293b" stroke-width="2"/>
+              <rect x="38" y="28" width="28" height="20" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+              <rect x="66" y="28" width="38" height="20" fill="#e0f2fe" stroke="#1e293b" stroke-width="2"/>
+              <rect x="104" y="28" width="28" height="20" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+              <rect x="104" y="48" width="28" height="28" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+              <text x="66" y="93" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">(iii)</text>
+            </g>
+
+            <!-- (iv) Tidak Valid: 5 persegi panjang berderet lurus (sisi ke-5 bertumpuk) -->
+            <g transform="translate(185, 118)">
+              <rect x="0" y="28" width="28" height="20" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+              <rect x="28" y="28" width="32" height="20" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+              <rect x="60" y="28" width="28" height="20" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+              <rect x="88" y="28" width="32" height="20" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+              <rect x="120" y="28" width="28" height="20" fill="#fee2e2" stroke="#1e293b" stroke-width="2"/>
+              <rect x="60" y="48" width="28" height="28" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+              <text x="74" y="93" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">(iv)</text>
+            </g>
+          </svg>
+        </div>
+      `,
+
+      // PG No. 9: Jaring-jaring limas segilima (segilima biru + 5 segitiga oranye)
+      pg9: `
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3">
+          <svg viewBox="0 0 240 225" class="w-48 h-auto mx-auto" role="img" aria-label="Jaring-jaring limas segilima">
+            <!-- 5 Segitiga sisi tegak (oranye lembut) -->
+            <!-- Atas Kiri -->
+            <polygon points="120,66 72,101 66,28" fill="#fdba74" stroke="#1e293b" stroke-width="2.2" stroke-linejoin="round"/>
+            <!-- Atas Kanan -->
+            <polygon points="120,66 168,101 174,28" fill="#fdba74" stroke="#1e293b" stroke-width="2.2" stroke-linejoin="round"/>
+            <!-- Bawah Kanan -->
+            <polygon points="168,101 150,157 216,144" fill="#fdba74" stroke="#1e293b" stroke-width="2.2" stroke-linejoin="round"/>
+            <!-- Bawah -->
+            <polygon points="150,157 90,157 120,214" fill="#fdba74" stroke="#1e293b" stroke-width="2.2" stroke-linejoin="round"/>
+            <!-- Bawah Kiri -->
+            <polygon points="90,157 72,101 24,144" fill="#fdba74" stroke="#1e293b" stroke-width="2.2" stroke-linejoin="round"/>
+
+            <!-- Alas Segilima Beraturan (biru lembut) -->
+            <polygon points="120,66 168,101 150,157 90,157 72,101" fill="#bfdbfe" stroke="#1e293b" stroke-width="2.4" stroke-linejoin="round"/>
+          </svg>
+        </div>
+      `,
+
+      // PG No. 10: Bangun ruang limas segilima
+      pg10: `
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3">
+          <svg viewBox="0 0 220 205" class="w-44 h-auto mx-auto" role="img" aria-label="Bangun ruang limas segilima">
+            <!-- Alas segilima perspektif -->
+            <!-- Rusuk belakang putus-putus -->
+            <line x1="32" y1="152" x2="110" y2="132" stroke="#1e293b" stroke-width="2.2" stroke-dasharray="5,4"/>
+            <line x1="188" y1="152" x2="110" y2="132" stroke="#1e293b" stroke-width="2.2" stroke-dasharray="5,4"/>
+            <!-- Rusuk tegak belakang putus-putus -->
+            <line x1="110" y1="20" x2="110" y2="132" stroke="#1e293b" stroke-width="2.2" stroke-dasharray="5,4"/>
+
+            <!-- Rusuk alas depan tegas -->
+            <polyline points="32,152 64,185 156,185 188,152" fill="none" stroke="#1e293b" stroke-width="2.4" stroke-linejoin="round"/>
+
+            <!-- Rusuk tegak depan tegas -->
+            <line x1="110" y1="20" x2="32" y2="152" stroke="#1e293b" stroke-width="2.4" stroke-linecap="round"/>
+            <line x1="110" y1="20" x2="64" y2="185" stroke="#1e293b" stroke-width="2.4" stroke-linecap="round"/>
+            <line x1="110" y1="20" x2="156" y2="185" stroke="#1e293b" stroke-width="2.4" stroke-linecap="round"/>
+            <line x1="110" y1="20" x2="188" y2="152" stroke="#1e293b" stroke-width="2.4" stroke-linecap="round"/>
+          </svg>
+        </div>
+      `,
+
+      // PG No. 14: Prisma segitiga siku-siku (5 cm, 12 cm, 13 cm, tinggi 10 cm)
+      pg14: `
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3">
+          <svg viewBox="0 0 300 165" class="w-full h-auto max-h-40 mx-auto" role="img" aria-label="Prisma segitiga siku-siku">
+            <!-- Bidang prisma -->
+            <polygon points="55,70 120,25 255,95 190,140" fill="#bfdbfe" stroke="#1e293b" stroke-width="2" stroke-linejoin="round"/>
+            <polygon points="55,70 55,140 190,140" fill="#93c5fd" stroke="#1e293b" stroke-width="2.2" stroke-linejoin="round"/>
+
+            <!-- Garis putus-putus rusuk dalam -->
+            <line x1="55" y1="140" x2="120" y2="95" stroke="#1e293b" stroke-width="2" stroke-dasharray="5,4"/>
+            <line x1="120" y1="25" x2="120" y2="95" stroke="#1e293b" stroke-width="2" stroke-dasharray="5,4"/>
+            <line x1="120" y1="95" x2="255" y2="95" stroke="#1e293b" stroke-width="2" stroke-dasharray="5,4"/>
+
+            <!-- Simbol siku-siku -->
+            <polyline points="55,127 68,127 68,140" fill="none" stroke="#1e293b" stroke-width="1.8"/>
+
+            <!-- Label Ukuran -->
+            <text x="48" y="109" text-anchor="end" font-size="13" font-weight="700" fill="#0f172a">5 cm</text>
+            <text x="122" y="158" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">12 cm</text>
+            <text x="135" y="90" text-anchor="start" font-size="13" font-weight="700" fill="#0f172a">13 cm</text>
+            <text x="230" y="127" text-anchor="start" font-size="13" font-weight="700" fill="#0f172a">10 cm</text>
+          </svg>
+        </div>
+      `,
+
+      // PG No. 15: Lingkaran berpusat di O, tali busur PQ, apotema OT
+      pg15: `
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3">
+          <svg viewBox="0 0 220 205" class="w-44 h-auto mx-auto" role="img" aria-label="Lingkaran dengan apotema OT">
+            <circle cx="110" cy="100" r="82" fill="#ffffff" stroke="#1e293b" stroke-width="2.4"/>
+            <!-- Tali busur PQ -->
+            <line x1="39" y1="141" x2="181" y2="141" stroke="#1e293b" stroke-width="2.4"/>
+            <!-- Apotema OT -->
+            <line x1="110" y1="100" x2="110" y2="141" stroke="#2563eb" stroke-width="2.5"/>
+            <!-- Simbol siku-siku di T -->
+            <polyline points="110,130 121,130 121,141" fill="none" stroke="#1e293b" stroke-width="1.8"/>
+            <!-- Titik pusat O -->
+            <circle cx="110" cy="100" r="3.5" fill="#1e293b"/>
+
+            <!-- Label -->
+            <text x="116" y="94" font-size="14" font-weight="700" fill="#0f172a">O</text>
+            <text x="23" y="148" font-size="14" font-weight="700" fill="#0f172a">P</text>
+            <text x="110" y="160" text-anchor="middle" font-size="14" font-weight="700" fill="#2563eb">T</text>
+            <text x="187" y="148" font-size="14" font-weight="700" fill="#0f172a">Q</text>
+          </svg>
+        </div>
+      `,
+
+      // PG No. 17: Gabungan persegi panjang (14 x 10) dan setengah lingkaran
+      pg17: `
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3">
+          <svg viewBox="0 0 250 205" class="w-48 h-auto mx-auto" role="img" aria-label="Gabungan persegi panjang dan setengah lingkaran">
+            <!-- Bangun gabungan -->
+            <path d="M 55,95 A 55,55 0 0,1 165,95 L 165,175 L 55,175 Z" fill="#bfdbfe" stroke="#1e293b" stroke-width="2.4" stroke-linejoin="round"/>
+            <!-- Garis putus-putus batas -->
+            <line x1="55" y1="95" x2="165" y2="95" stroke="#1e293b" stroke-width="2" stroke-dasharray="5,4"/>
+
+            <!-- Label -->
+            <text x="110" y="116" text-anchor="middle" font-size="12" font-weight="600" fill="#1e293b">persegi panjang</text>
+            <text x="110" y="195" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">14 cm</text>
+            <text x="175" y="140" text-anchor="start" font-size="13" font-weight="700" fill="#0f172a">10 cm</text>
+          </svg>
+        </div>
+      `,
+
+      // PG No. 18: Lingkaran pusat O, juring AOB = 40°, juring COD = 120°
+      pg18: `
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3">
+          <svg viewBox="0 0 230 215" class="w-48 h-auto mx-auto" role="img" aria-label="Perbandingan luas juring lingkaran">
+            <!-- Lingkaran dasar -->
+            <circle cx="115" cy="108" r="80" fill="#ffffff" stroke="#1e293b" stroke-width="2.2"/>
+
+            <!-- Juring COD (120 derajat, dari sudut -140 ke -20 derajat) -->
+            <path d="M 115,108 L 53.7,56.6 A 80,80 0 0,1 190.2,80.6 Z" fill="#fed7aa" stroke="#1e293b" stroke-width="2"/>
+
+            <!-- Juring AOB (40 derajat, dari sudut 160 ke 120 derajat) -->
+            <path d="M 115,108 L 39.8,135.4 A 80,80 0 0,0 75,177.3 Z" fill="#bbf7d0" stroke="#1e293b" stroke-width="2"/>
+
+            <circle cx="115" cy="108" r="3" fill="#1e293b"/>
+
+            <!-- Label -->
+            <text x="121" y="114" font-size="12" font-weight="700" fill="#0f172a">O</text>
+            <text x="120" y="66" text-anchor="middle" font-size="13" font-weight="700" fill="#9a3412">120°</text>
+            <text x="74" y="137" text-anchor="middle" font-size="12" font-weight="700" fill="#166534">40°</text>
+
+            <text x="41" y="50" font-size="13" font-weight="700" fill="#0f172a">D</text>
+            <text x="196" y="82" font-size="13" font-weight="700" fill="#0f172a">C</text>
+            <text x="23" y="142" font-size="13" font-weight="700" fill="#0f172a">A</text>
+            <text x="64" y="194" font-size="13" font-weight="700" fill="#0f172a">B</text>
+          </svg>
+        </div>
+      `,
+
+      // Uraian No. 2 (Soal 27): Balok akuarium p = 80 cm, l = 50 cm, t = ?
+      u2: `
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3">
+          <svg viewBox="0 0 300 175" class="w-full h-auto max-h-44 mx-auto" role="img" aria-label="Akuarium berbentuk balok">
+            <!-- Sisi atas -->
+            <polygon points="55,55 110,22 255,22 200,55" fill="#dbeafe" stroke="#1e293b" stroke-width="2.2" stroke-linejoin="round"/>
+            <!-- Sisi depan -->
+            <rect x="55" y="55" width="145" height="85" fill="#bfdbfe" stroke="#1e293b" stroke-width="2.2" stroke-linejoin="round"/>
+            <!-- Sisi samping kanan -->
+            <polygon points="200,55 255,22 255,107 200,140" fill="#93c5fd" stroke="#1e293b" stroke-width="2.2" stroke-linejoin="round"/>
+
+            <!-- Label -->
+            <text x="45" y="102" text-anchor="end" font-size="13" font-weight="700" fill="#dc2626">t = ?</text>
+            <text x="127" y="160" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">80 cm</text>
+            <text x="235" y="136" text-anchor="start" font-size="13" font-weight="700" fill="#0f172a">50 cm</text>
+          </svg>
+        </div>
+      `,
+
+      // Uraian No. 3 (Soal 28): Lingkaran pusat O, OP = 7 cm, sudut POQ = 120°
+      u3: `
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3">
+          <svg viewBox="0 0 230 215" class="w-48 h-auto mx-auto" role="img" aria-label="Juring POQ dengan sudut 120 derajat dan jari-jari 7 cm">
+            <circle cx="115" cy="110" r="80" fill="#ffffff" stroke="#1e293b" stroke-width="2.2"/>
+            <!-- Juring POQ 120 derajat -->
+            <path d="M 115,110 L 53.7,58.6 A 80,80 0 0,1 190.2,82.6 Z" fill="#fed7aa" stroke="#1e293b" stroke-width="2.2"/>
+            <circle cx="115" cy="110" r="3" fill="#1e293b"/>
+
+            <text x="115" y="130" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">O</text>
+            <text x="117" y="75" text-anchor="middle" font-size="13" font-weight="700" fill="#9a3412">120°</text>
+            <text x="157" y="114" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">7 cm</text>
+            <text x="39" y="53" font-size="14" font-weight="700" fill="#0f172a">Q</text>
+            <text x="196" y="86" font-size="14" font-weight="700" fill="#0f172a">P</text>
+          </svg>
+        </div>
+      `,
+
+      // Uraian No. 5 (Soal 30): Tenda gabungan tabung dan kerucut
+      u5: `
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3">
+          <svg viewBox="0 0 270 195" class="w-56 h-auto mx-auto" role="img" aria-label="Tenda gabungan tabung dan kerucut">
+            <!-- Badan Tabung -->
+            <path d="M 45,75 L 45,145 A 80,18 0 0,0 205,145 L 205,75 Z" fill="#bfdbfe" stroke="#1e293b" stroke-width="2.2"/>
+            <!-- Alas bawah tabung (putus-putus belakang) -->
+            <path d="M 45,145 A 80,18 0 0,1 205,145" fill="none" stroke="#1e293b" stroke-width="2" stroke-dasharray="5,4"/>
+            <!-- Tutup tabung / alas kerucut -->
+            <ellipse cx="125" cy="75" rx="80" ry="16" fill="#93c5fd" stroke="#1e293b" stroke-width="2"/>
+
+            <!-- Atap Kerucut -->
+            <polygon points="125,22 45,75 205,75" fill="#fed7aa" stroke="#1e293b" stroke-width="2.2" stroke-linejoin="round"/>
+            <!-- Garis tinggi kerucut -->
+            <line x1="125" y1="22" x2="125" y2="75" stroke="#1e293b" stroke-width="2" stroke-dasharray="4,3"/>
+
+            <!-- Label Ukuran -->
+            <text x="132" y="56" font-size="13" font-weight="700" fill="#9a3412">3 m</text>
+            <text x="215" y="115" font-size="13" font-weight="700" fill="#0f172a">5 m</text>
+            <text x="125" y="182" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">12 m</text>
+          </svg>
+        </div>
+      `
+    };
+
+    /**
+     * Database Lengkap 30 Soal ASAS Matematika Kelas IX
+     */
+    const QUESTIONS = [
+      // --- PILIHAN GANDA (1 - 25) ---
+      {
+        id: 1,
+        type: 'PG',
+        label: 'PG No. 1',
+        question: 'Berikut ini yang merupakan persamaan linear dua variabel adalah ...',
+        options: [
+          { key: 'A', text: '2a<sup>2</sup> &minus; b = 5' },
+          { key: 'B', text: '7m + 3 = 15' },
+          { key: 'C', text: '3x + 2y = 6xy' },
+          { key: 'D', text: '4p &minus; 5q = 20' }
+        ],
+        answer: 'D',
+        explanation: `
+          <p><strong>Persamaan linear dua variabel (PLDV)</strong> memiliki dua variabel berbeda yang masing-masing berpangkat 1, serta tidak ada perkalian antarvariabel.</p>
+          <ul class="list-disc pl-4 mt-1.5 space-y-1">
+            <li><strong>A salah</strong> karena variabel <em>a</em> berpangkat 2 (kuadrat).</li>
+            <li><strong>B salah</strong> karena hanya memiliki satu variabel (<em>m</em>).</li>
+            <li><strong>C salah</strong> karena terdapat perkalian dua variabel (<em>6xy</em>).</li>
+            <li><strong>D benar</strong> karena <strong>4p &minus; 5q = 20</strong> memiliki dua variabel (<em>p</em> dan <em>q</em>) berpangkat 1.</li>
+          </ul>
+        `
+      },
+      {
+        id: 2,
+        type: 'PG',
+        label: 'PG No. 2',
+        question: 'Jika <em>y</em> = 2 dan 5<em>x</em> + 4<em>y</em> = 23, nilai <em>x</em> adalah ...',
+        options: [
+          { key: 'A', text: '3' },
+          { key: 'B', text: '1' },
+          { key: 'C', text: '&minus;3' },
+          { key: 'D', text: '5' }
+        ],
+        answer: 'A',
+        explanation: `
+          <p>Substitusikan <strong>y = 2</strong> ke persamaan <strong>5x + 4y = 23</strong>:</p>
+          <div class="mt-1.5 font-mono text-xs bg-white/80 p-2.5 rounded-lg border border-amber-200 space-y-1">
+            <div>5x + 4(2) = 23</div>
+            <div>5x + 8 = 23</div>
+            <div>5x = 23 &minus; 8</div>
+            <div>5x = 15</div>
+            <div><strong>x = 15 / 5 = 3</strong></div>
+          </div>
+        `
+      },
+      {
+        id: 3,
+        type: 'PG',
+        label: 'PG No. 3',
+        question: 'Di antara titik berikut, titik yang memenuhi persamaan 2<em>x</em> + 5<em>y</em> = 19 adalah ...',
+        options: [
+          { key: 'A', text: '(1, 3)' },
+          { key: 'B', text: '(2, 3)' },
+          { key: 'C', text: '(3, 2)' },
+          { key: 'D', text: '(4, 1)' }
+        ],
+        answer: 'B',
+        explanation: `
+          <p>Uji setiap titik <strong>(x, y)</strong> ke persamaan <strong>2x + 5y = 19</strong>:</p>
+          <ul class="list-disc pl-4 mt-1.5 space-y-1">
+            <li><strong>A. (1, 3)</strong> &rarr; 2(1) + 5(3) = 2 + 15 = 17 &ne; 19</li>
+            <li><strong>B. (2, 3)</strong> &rarr; 2(2) + 5(3) = 4 + 15 = <strong>19 (Memenuhi)</strong></li>
+            <li><strong>C. (3, 2)</strong> &rarr; 2(3) + 5(2) = 6 + 10 = 16 &ne; 19</li>
+            <li><strong>D. (4, 1)</strong> &rarr; 2(4) + 5(1) = 8 + 5 = 13 &ne; 19</li>
+          </ul>
+        `
+      },
+      {
+        id: 4,
+        type: 'PG',
+        label: 'PG No. 4',
+        question: 'Bu Sari membeli 3 kg apel dan 2 kg anggur dengan harga Rp112.000, sedangkan Bu Rina membeli 1 kg apel dan 4 kg anggur dengan harga Rp94.000. Jika harga 1 kg apel = <em>x</em> dan harga 1 kg anggur = <em>y</em>, sistem persamaan yang benar adalah ...',
+        options: [
+          { key: 'A', text: '3x + 2y = 94.000 dan x + 4y = 112.000' },
+          { key: 'B', text: '2x + 3y = 112.000 dan 4x + y = 94.000' },
+          { key: 'C', text: '3x + 2y = 112.000 dan x + 4y = 94.000' },
+          { key: 'D', text: '2x + 3y = 94.000 dan 4x + y = 112.000' }
+        ],
+        answer: 'C',
+        explanation: `
+          <p>Ubah kalimat soal menjadi model matematika dengan <em>x</em> = harga 1 kg apel dan <em>y</em> = harga 1 kg anggur:</p>
+          <ul class="list-disc pl-4 mt-1.5 space-y-1">
+            <li><strong>Belanjaan Bu Sari:</strong> 3 kg apel + 2 kg anggur = Rp112.000 &rarr; <strong>3x + 2y = 112.000</strong></li>
+            <li><strong>Belanjaan Bu Rina:</strong> 1 kg apel + 4 kg anggur = Rp94.000 &rarr; <strong>x + 4y = 94.000</strong></li>
+          </ul>
+        `
+      },
+      {
+        id: 5,
+        type: 'PG',
+        label: 'PG No. 5',
+        question: 'Penyelesaian sistem persamaan <em>x</em> + <em>y</em> = 10 dan <em>x</em> &minus; <em>y</em> = 4 adalah ...',
+        options: [
+          { key: 'A', text: 'x = 7 dan y = 3' },
+          { key: 'B', text: 'x = 6 dan y = 4' },
+          { key: 'C', text: 'x = 8 dan y = 2' },
+          { key: 'D', text: 'x = 3 dan y = 7' }
+        ],
+        answer: 'A',
+        explanation: `
+          <p>Gunakan metode eliminasi dengan menjumlahkan kedua persamaan:</p>
+          <div class="mt-1.5 font-mono text-xs bg-white/80 p-2.5 rounded-lg border border-amber-200 space-y-1">
+            <div>(x + y) + (x &minus; y) = 10 + 4</div>
+            <div>2x = 14 &rarr; <strong>x = 7</strong></div>
+            <div class="pt-1">Substitusi x = 7 ke x + y = 10:</div>
+            <div>7 + y = 10 &rarr; <strong>y = 3</strong></div>
+          </div>
+        `
+      },
+      {
+        id: 6,
+        type: 'PG',
+        label: 'PG No. 6',
+        question: 'Diketahui sistem persamaan 3<em>x</em> + 2<em>y</em> = 12 dan 2<em>x</em> + 3<em>y</em> = 13. Nilai <em>y</em> yang memenuhi adalah ...',
+        options: [
+          { key: 'A', text: '2' },
+          { key: 'B', text: '3' },
+          { key: 'C', text: '4' },
+          { key: 'D', text: '5' }
+        ],
+        answer: 'B',
+        explanation: `
+          <p>Eliminasi variabel <em>x</em> untuk langsung mendapatkan nilai <em>y</em>:</p>
+          <div class="mt-1.5 font-mono text-xs bg-white/80 p-2.5 rounded-lg border border-amber-200 space-y-1">
+            <div>3x + 2y = 12  (&times;2) &rarr; 6x + 4y = 24</div>
+            <div>2x + 3y = 13  (&times;3) &rarr; 6x + 9y = 39</div>
+            <div class="border-t border-amber-300 pt-1">Kurangkan (bawah &minus; atas):</div>
+            <div>(6x + 9y) &minus; (6x + 4y) = 39 &minus; 24</div>
+            <div>5y = 15 &rarr; <strong>y = 3</strong></div>
+          </div>
+        `
+      },
+      {
+        id: 7,
+        type: 'PG',
+        label: 'PG No. 7',
+        question: `
+          Dina menyelesaikan SPLDV 2<em>x</em> + <em>y</em> = 11 dan 4<em>x</em> + 3<em>y</em> = 25 dengan substitusi:
+          <div class="mt-2 bg-slate-100 rounded-xl p-3 text-xs font-mono space-y-1 text-slate-800">
+            <div>(i) &nbsp;&nbsp;y = 11 &minus; 2x</div>
+            <div>(ii) &nbsp;4x + 3(11 &minus; 2x) = 25</div>
+            <div>(iii) 4x + 33 &minus; 6x = 25</div>
+            <div>(iv) &nbsp;2x + 33 = 25, sehingga x = &minus;4</div>
+          </div>
+          <p class="mt-2">Kesalahan pertama terjadi pada langkah ...</p>
+        `,
+        options: [
+          { key: 'A', text: '(i)' },
+          { key: 'B', text: '(ii)' },
+          { key: 'C', text: '(iii)' },
+          { key: 'D', text: '(iv)' }
+        ],
+        answer: 'D',
+        explanation: `
+          <p>Periksa perhitungan pada tiap langkah:</p>
+          <ul class="list-disc pl-4 mt-1.5 space-y-1">
+            <li><strong>(i)</strong> 2x + y = 11 &rarr; y = 11 &minus; 2x <em>(Benar)</em></li>
+            <li><strong>(ii)</strong> 4x + 3(11 &minus; 2x) = 25 <em>(Benar)</em></li>
+            <li><strong>(iii)</strong> 4x + 33 &minus; 6x = 25 <em>(Benar)</em></li>
+            <li><strong>(iv) Salah!</strong> Seharusnya <strong>4x &minus; 6x = &minus;2x</strong>, bukan 2x. Hasil yang benar adalah &minus;2x + 33 = 25 &rarr; &minus;2x = &minus;8 &rarr; x = 4.</li>
+          </ul>
+        `
+      },
+      {
+        id: 8,
+        type: 'PG',
+        label: 'PG No. 8',
+        question: 'Perhatikan rangkaian enam persegi panjang berikut. Rangkaian yang merupakan jaring-jaring balok adalah ...',
+        svg: SVG_ASSETS.pg8,
+        options: [
+          { key: 'A', text: '(i) dan (ii)' },
+          { key: 'B', text: '(ii) dan (iii)' },
+          { key: 'C', text: '(i) dan (iii)' },
+          { key: 'D', text: '(iii) dan (iv)' }
+        ],
+        answer: 'C',
+        explanation: `
+          <p>Jaring-jaring balok terdiri dari 6 persegi panjang (3 pasang sisi kongruen) yang bila dilipat tidak saling tumpang tindih dan menutup seluruh bangun ruang balok:</p>
+          <ul class="list-disc pl-4 mt-1.5 space-y-1">
+            <li><strong>(i) dan (iii)</strong> berpola 1-4-1 dengan posisi alas &amp; tutup berseberangan sehingga membentuk balok sempurna.</li>
+            <li><strong>(ii)</strong> memiliki dua tutup di sisi yang sama sehingga saling bertumpuk.</li>
+            <li><strong>(iv)</strong> memiliki 5 sisi berderet memanjang sehingga sisi ke-5 bertumpuk dengan sisi pertama.</li>
+          </ul>
+        `
+      },
+      {
+        id: 9,
+        type: 'PG',
+        label: 'PG No. 9',
+        question: 'Perhatikan gambar jaring-jaring berikut. Jaring-jaring tersebut adalah jaring-jaring bangun ...',
+        svg: SVG_ASSETS.pg9,
+        options: [
+          { key: 'A', text: 'Limas segilima' },
+          { key: 'B', text: 'Limas segienam' },
+          { key: 'C', text: 'Prisma segilima' },
+          { key: 'D', text: 'Prisma segienam' }
+        ],
+        answer: 'A',
+        explanation: `
+          <p>Jaring-jaring pada gambar tersusun dari:</p>
+          <ul class="list-disc pl-4 mt-1.5 space-y-1">
+            <li><strong>1 sisi alas</strong> berbentuk <strong>segilima</strong> (berwarna biru di tengah).</li>
+            <li><strong>5 sisi tegak</strong> berbentuk <strong>segitiga</strong> yang akan bertemu di satu titik puncak ketika dilipat.</li>
+          </ul>
+          <p class="mt-1.5">Bangun ruang tersebut adalah <strong>Limas segilima</strong>.</p>
+        `
+      },
+      {
+        id: 10,
+        type: 'PG',
+        label: 'PG No. 10',
+        question: 'Perhatikan gambar limas berikut. Banyak rusuk pada limas segilima tersebut adalah ...',
+        svg: SVG_ASSETS.pg10,
+        options: [
+          { key: 'A', text: '6' },
+          { key: 'B', text: '10' },
+          { key: 'C', text: '12' },
+          { key: 'D', text: '15' }
+        ],
+        answer: 'B',
+        explanation: `
+          <p>Rumus banyak rusuk pada limas segi-<em>n</em> adalah <strong>2n</strong>.</p>
+          <p class="mt-1">Untuk limas segilima (<em>n</em> = 5):</p>
+          <ul class="list-disc pl-4 mt-1 space-y-1">
+            <li>Banyak rusuk alas = 5</li>
+            <li>Banyak rusuk tegak = 5</li>
+            <li>Total rusuk = 5 + 5 = <strong>10 rusuk</strong>.</li>
+          </ul>
+        `
+      },
+      {
+        id: 11,
+        type: 'PG',
+        label: 'PG No. 11',
+        question: 'Volume sebuah kubus adalah 343 cm<sup>3</sup>. Luas permukaan kubus tersebut adalah ...',
+        options: [
+          { key: 'A', text: '196 cm<sup>2</sup>' },
+          { key: 'B', text: '252 cm<sup>2</sup>' },
+          { key: 'C', text: '294 cm<sup>2</sup>' },
+          { key: 'D', text: '343 cm<sup>2</sup>' }
+        ],
+        answer: 'C',
+        explanation: `
+          <div class="font-mono text-xs bg-white/80 p-2.5 rounded-lg border border-amber-200 space-y-1.5">
+            <div>1. Cari panjang rusuk (s):</div>
+            <div>&nbsp;&nbsp;&nbsp;V = s<sup>3</sup> = 343 &rarr; s = &#8731;343 = <strong>7 cm</strong></div>
+            <div>2. Hitung luas permukaan kubus (L):</div>
+            <div>&nbsp;&nbsp;&nbsp;L = 6 &times; s<sup>2</sup> = 6 &times; 7<sup>2</sup> = 6 &times; 49 = <strong>294 cm<sup>2</sup></strong></div>
+          </div>
+        `
+      },
+      {
+        id: 12,
+        type: 'PG',
+        label: 'PG No. 12',
+        question: 'Sebuah balok berukuran panjang 14 cm, lebar 9 cm, dan tinggi 6 cm. Luas permukaan balok tersebut adalah ...',
+        options: [
+          { key: 'A', text: '264 cm<sup>2</sup>' },
+          { key: 'B', text: '456 cm<sup>2</sup>' },
+          { key: 'C', text: '504 cm<sup>2</sup>' },
+          { key: 'D', text: '528 cm<sup>2</sup>' }
+        ],
+        answer: 'D',
+        explanation: `
+          <p>Diketahui: <em>p</em> = 14 cm, <em>l</em> = 9 cm, <em>t</em> = 6 cm.</p>
+          <div class="mt-1.5 font-mono text-xs bg-white/80 p-2.5 rounded-lg border border-amber-200 space-y-1">
+            <div>L = 2 &times; (p&middot;l + p&middot;t + l&middot;t)</div>
+            <div>L = 2 &times; (14&times;9 + 14&times;6 + 9&times;6)</div>
+            <div>L = 2 &times; (126 + 84 + 54)</div>
+            <div>L = 2 &times; 264 = <strong>528 cm<sup>2</sup></strong></div>
+          </div>
+        `
+      },
+      {
+        id: 13,
+        type: 'PG',
+        label: 'PG No. 13',
+        question: 'Sebuah limas alasnya berbentuk persegi panjang dengan panjang 30 cm dan lebar 24 cm. Jika tinggi limas 15 cm, volume limas tersebut adalah ...',
+        options: [
+          { key: 'A', text: '3.600 cm<sup>3</sup>' },
+          { key: 'B', text: '7.200 cm<sup>3</sup>' },
+          { key: 'C', text: '10.800 cm<sup>3</sup>' },
+          { key: 'D', text: '21.600 cm<sup>3</sup>' }
+        ],
+        answer: 'A',
+        explanation: `
+          <div class="font-mono text-xs bg-white/80 p-2.5 rounded-lg border border-amber-200 space-y-1">
+            <div>V = <span class="frac"><span>1</span><span>3</span></span> &times; Luas Alas &times; Tinggi</div>
+            <div>V = <span class="frac"><span>1</span><span>3</span></span> &times; (30 &times; 24) &times; 15</div>
+            <div>V = 720 &times; 5 = <strong>3.600 cm<sup>3</sup></strong></div>
+          </div>
+        `
+      },
+      {
+        id: 14,
+        type: 'PG',
+        label: 'PG No. 14',
+        question: 'Perhatikan gambar prisma berikut. Luas permukaan prisma tersebut adalah ...',
+        svg: SVG_ASSETS.pg14,
+        options: [
+          { key: 'A', text: '300 cm<sup>2</sup>' },
+          { key: 'B', text: '360 cm<sup>2</sup>' },
+          { key: 'C', text: '390 cm<sup>2</sup>' },
+          { key: 'D', text: '420 cm<sup>2</sup>' }
+        ],
+        answer: 'B',
+        explanation: `
+          <p>Alas prisma berbentuk segitiga siku-siku dengan sisi 5 cm, 12 cm, dan 13 cm (tripel Pythagoras), serta tinggi prisma = 10 cm.</p>
+          <div class="mt-1.5 font-mono text-xs bg-white/80 p-2.5 rounded-lg border border-amber-200 space-y-1">
+            <div>Luas alas = <span class="frac"><span>1</span><span>2</span></span> &times; 5 &times; 12 = 30 cm<sup>2</sup></div>
+            <div>Keliling alas = 5 + 12 + 13 = 30 cm</div>
+            <div>L = (2 &times; Luas alas) + (Keliling alas &times; t)</div>
+            <div>L = (2 &times; 30) + (30 &times; 10)</div>
+            <div>L = 60 + 300 = <strong>360 cm<sup>2</sup></strong></div>
+          </div>
+        `
+      },
+      {
+        id: 15,
+        type: 'PG',
+        label: 'PG No. 15',
+        question: 'Perhatikan gambar lingkaran berikut. Ruas garis OT disebut ...',
+        svg: SVG_ASSETS.pg15,
+        options: [
+          { key: 'A', text: 'Diameter' },
+          { key: 'B', text: 'Jari-jari' },
+          { key: 'C', text: 'Apotema' },
+          { key: 'D', text: 'Tembereng' }
+        ],
+        answer: 'C',
+        explanation: `
+          <p><strong>Apotema</strong> adalah ruas garis terpendek yang ditarik dari titik pusat lingkaran (<strong>O</strong>) tegak lurus terhadap tali busur (<strong>PQ</strong>).</p>
+        `
+      },
+      {
+        id: 16,
+        type: 'PG',
+        label: 'PG No. 16',
+        question: 'Sebuah taman berbentuk lingkaran dengan diameter 20 m. Luas taman tersebut adalah ... m<sup>2</sup>. (&pi; = 3,14)',
+        options: [
+          { key: 'A', text: '31,4' },
+          { key: 'B', text: '62,8' },
+          { key: 'C', text: '125,6' },
+          { key: 'D', text: '314' }
+        ],
+        answer: 'D',
+        explanation: `
+          <div class="font-mono text-xs bg-white/80 p-2.5 rounded-lg border border-amber-200 space-y-1">
+            <div>Diameter d = 20 m &rarr; Jari-jari r = 20 / 2 = 10 m</div>
+            <div>Luas = &pi; &times; r<sup>2</sup></div>
+            <div>Luas = 3,14 &times; 10<sup>2</sup> = 3,14 &times; 100 = <strong>314 m<sup>2</sup></strong></div>
+          </div>
+        `
+      },
+      {
+        id: 17,
+        type: 'PG',
+        label: 'PG No. 17',
+        question: 'Perhatikan gambar berikut. Keliling bangun tersebut adalah ... (&pi; = <span class="frac"><span>22</span><span>7</span></span>)',
+        svg: SVG_ASSETS.pg17,
+        options: [
+          { key: 'A', text: '56 cm' },
+          { key: 'B', text: '42 cm' },
+          { key: 'C', text: '70 cm' },
+          { key: 'D', text: '78 cm' }
+        ],
+        answer: 'A',
+        explanation: `
+          <p>Keliling bangun gabungan adalah jumlah panjang seluruh sisi bagian luar:</p>
+          <div class="mt-1.5 font-mono text-xs bg-white/80 p-2.5 rounded-lg border border-amber-200 space-y-1">
+            <div>&bull; Sisi bawah = 14 cm</div>
+            <div>&bull; Sisi kiri &amp; kanan = 10 + 10 = 20 cm</div>
+            <div>&bull; Busur &frac12; lingkaran (d = 14 cm):</div>
+            <div>&nbsp;&nbsp;<span class="frac"><span>1</span><span>2</span></span> &times; <span class="frac"><span>22</span><span>7</span></span> &times; 14 = 22 cm</div>
+            <div class="border-t border-amber-300 pt-1">Total Keliling = 14 + 20 + 22 = <strong>56 cm</strong></div>
+          </div>
+        `
+      },
+      {
+        id: 18,
+        type: 'PG',
+        label: 'PG No. 18',
+        question: 'Perhatikan gambar lingkaran berpusat di O. Jika luas juring AOB = 20 cm<sup>2</sup>, luas juring COD adalah ...',
+        svg: SVG_ASSETS.pg18,
+        options: [
+          { key: 'A', text: '40 cm<sup>2</sup>' },
+          { key: 'B', text: '60 cm<sup>2</sup>' },
+          { key: 'C', text: '80 cm<sup>2</sup>' },
+          { key: 'D', text: '100 cm<sup>2</sup>' }
+        ],
+        answer: 'B',
+        explanation: `
+          <p>Perbandingan luas juring sebanding dengan besar sudut pusatnya:</p>
+          <div class="mt-1.5 font-mono text-xs bg-white/80 p-2.5 rounded-lg border border-amber-200 space-y-1">
+            <div><span class="frac"><span>Luas COD</span><span>Luas AOB</span></span> = <span class="frac"><span>&ang;COD</span><span>&ang;AOB</span></span></div>
+            <div><span class="frac"><span>Luas COD</span><span>20</span></span> = <span class="frac"><span>120&deg;</span><span>40&deg;</span></span> = 3</div>
+            <div>Luas COD = 3 &times; 20 = <strong>60 cm<sup>2</sup></strong></div>
+          </div>
+        `
+      },
+      {
+        id: 19,
+        type: 'PG',
+        label: 'PG No. 19',
+        question: 'Bangun ruang yang memiliki satu titik puncak, satu bidang lengkung, dan satu sisi alas berbentuk lingkaran adalah ...',
+        options: [
+          { key: 'A', text: 'Tabung' },
+          { key: 'B', text: 'Bola' },
+          { key: 'C', text: 'Kerucut' },
+          { key: 'D', text: 'Limas' }
+        ],
+        answer: 'C',
+        explanation: `
+          <p>Ciri-ciri <strong>Kerucut</strong> adalah memiliki 2 sisi (1 sisi alas berbentuk lingkaran dan 1 selimut berupa bidang lengkung), 1 rusuk lengkung, dan 1 titik puncak.</p>
+        `
+      },
+      {
+        id: 20,
+        type: 'PG',
+        label: 'PG No. 20',
+        question: 'Sebuah kerucut memiliki diameter alas 14 cm dan garis pelukis 25 cm. Tinggi kerucut tersebut adalah ... cm',
+        options: [
+          { key: 'A', text: '18' },
+          { key: 'B', text: '20' },
+          { key: 'C', text: '22' },
+          { key: 'D', text: '24' }
+        ],
+        answer: 'D',
+        explanation: `
+          <div class="font-mono text-xs bg-white/80 p-2.5 rounded-lg border border-amber-200 space-y-1">
+            <div>Diameter d = 14 cm &rarr; Jari-jari r = 7 cm</div>
+            <div>Garis pelukis s = 25 cm</div>
+            <div>Tinggi kerucut (t) menggunakan Pythagoras:</div>
+            <div>t = &radic;(s<sup>2</sup> &minus; r<sup>2</sup>) = &radic;(25<sup>2</sup> &minus; 7<sup>2</sup>)</div>
+            <div>t = &radic;(625 &minus; 49) = &radic;576 = <strong>24 cm</strong></div>
+          </div>
+        `
+      },
+      {
+        id: 21,
+        type: 'PG',
+        label: 'PG No. 21',
+        question: 'Perhatikan sebuah bola, tabung, dan kerucut yang jari-jarinya sama. Tinggi tabung dan tinggi kerucut sama dengan panjang diameter bola. Hubungan volume ketiga bangun tersebut yang benar adalah ...',
+        options: [
+          { key: 'A', text: 'Volume tabung sama dengan 2 kali volume kerucut' },
+          { key: 'B', text: 'Volume tabung sama dengan 3 kali volume kerucut' },
+          { key: 'C', text: 'Volume kerucut sama dengan 2 kali volume bola' },
+          { key: 'D', text: 'Volume bola sama dengan setengah volume tabung' }
+        ],
+        answer: 'B',
+        explanation: `
+          <p>Misalkan jari-jari = <em>r</em>, maka tinggi tabung dan kerucut <em>t = d = 2r</em>:</p>
+          <div class="mt-1.5 font-mono text-xs bg-white/80 p-2.5 rounded-lg border border-amber-200 space-y-1">
+            <div>&bull; V tabung = &pi;r<sup>2</sup>t = &pi;r<sup>2</sup>(2r) = 2&pi;r<sup>3</sup></div>
+            <div>&bull; V bola = <span class="frac"><span>4</span><span>3</span></span>&pi;r<sup>3</sup></div>
+            <div>&bull; V kerucut = <span class="frac"><span>1</span><span>3</span></span>&pi;r<sup>2</sup>t = <span class="frac"><span>2</span><span>3</span></span>&pi;r<sup>3</sup></div>
+            <div class="pt-1">Perbandingan V tabung : V bola : V kerucut = <strong>3 : 2 : 1</strong>.</div>
+          </div>
+          <p class="mt-1.5">Jadi, <strong>volume tabung sama dengan 3 kali volume kerucut</strong> (Opsi B benar).</p>
+        `
+      },
+      {
+        id: 22,
+        type: 'PG',
+        label: 'PG No. 22',
+        question: 'Sebuah tabung memiliki diameter 10 cm dan tinggi 12 cm. Luas alas tabung tersebut adalah ... cm<sup>2</sup> (&pi; = 3,14)',
+        options: [
+          { key: 'A', text: '31,4' },
+          { key: 'B', text: '78,5' },
+          { key: 'C', text: '157' },
+          { key: 'D', text: '314' }
+        ],
+        answer: 'B',
+        explanation: `
+          <div class="font-mono text-xs bg-white/80 p-2.5 rounded-lg border border-amber-200 space-y-1">
+            <div>Diameter d = 10 cm &rarr; Jari-jari r = 5 cm</div>
+            <div>Alas tabung berbentuk lingkaran:</div>
+            <div>Luas alas = &pi; &times; r<sup>2</sup> = 3,14 &times; 5<sup>2</sup></div>
+            <div>Luas alas = 3,14 &times; 25 = <strong>78,5 cm<sup>2</sup></strong></div>
+          </div>
+        `
+      },
+      {
+        id: 23,
+        type: 'PG',
+        label: 'PG No. 23',
+        question: 'Sebuah kerucut memiliki diameter alas 20 cm dan garis pelukis 15 cm. Luas selimut kerucut tersebut adalah ... (&pi; = 3,14)',
+        options: [
+          { key: 'A', text: '157 cm<sup>2</sup>' },
+          { key: 'B', text: '314 cm<sup>2</sup>' },
+          { key: 'C', text: '471 cm<sup>2</sup>' },
+          { key: 'D', text: '942 cm<sup>2</sup>' }
+        ],
+        answer: 'C',
+        explanation: `
+          <div class="font-mono text-xs bg-white/80 p-2.5 rounded-lg border border-amber-200 space-y-1">
+            <div>Diameter d = 20 cm &rarr; Jari-jari r = 10 cm</div>
+            <div>Garis pelukis s = 15 cm</div>
+            <div>Luas selimut kerucut = &pi; &times; r &times; s</div>
+            <div>L = 3,14 &times; 10 &times; 15 = <strong>471 cm<sup>2</sup></strong></div>
+          </div>
+        `
+      },
+      {
+        id: 24,
+        type: 'PG',
+        label: 'PG No. 24',
+        question: 'Sebuah drum air berbentuk tabung memiliki diameter 20 cm dan tinggi 30 cm. Volume drum tersebut adalah ... (&pi; = 3,14)',
+        options: [
+          { key: 'A', text: '942 cm<sup>3</sup>' },
+          { key: 'B', text: '1.884 cm<sup>3</sup>' },
+          { key: 'C', text: '6.280 cm<sup>3</sup>' },
+          { key: 'D', text: '9.420 cm<sup>3</sup>' }
+        ],
+        answer: 'D',
+        explanation: `
+          <div class="font-mono text-xs bg-white/80 p-2.5 rounded-lg border border-amber-200 space-y-1">
+            <div>Diameter d = 20 cm &rarr; Jari-jari r = 10 cm</div>
+            <div>Tinggi t = 30 cm</div>
+            <div>Volume tabung = &pi; &times; r<sup>2</sup> &times; t</div>
+            <div>V = 3,14 &times; 10<sup>2</sup> &times; 30 = 3,14 &times; 100 &times; 30 = <strong>9.420 cm<sup>3</sup></strong></div>
+          </div>
+        `
+      },
+      {
+        id: 25,
+        type: 'PG',
+        label: 'PG No. 25',
+        question: 'Sebuah setengah bola memiliki jari-jari 10 cm. Volume setengah bola tersebut adalah ... cm<sup>3</sup> (&pi; = 3,14)',
+        options: [
+          { key: 'A', text: '2.093,33' },
+          { key: 'B', text: '4.186,67' },
+          { key: 'C', text: '1.046,67' },
+          { key: 'D', text: '6.280' }
+        ],
+        answer: 'A',
+        explanation: `
+          <div class="font-mono text-xs bg-white/80 p-2.5 rounded-lg border border-amber-200 space-y-1">
+            <div>V setengah bola = <span class="frac"><span>1</span><span>2</span></span> &times; (<span class="frac"><span>4</span><span>3</span></span> &times; &pi; &times; r<sup>3</sup>) = <span class="frac"><span>2</span><span>3</span></span> &times; &pi; &times; r<sup>3</sup></div>
+            <div>V = <span class="frac"><span>2</span><span>3</span></span> &times; 3,14 &times; 10<sup>3</sup></div>
+            <div>V = <span class="frac"><span>2</span><span>3</span></span> &times; 3,14 &times; 1.000 = <span class="frac"><span>6.280</span><span>3</span></span> = <strong>2.093,33 cm<sup>3</sup></strong></div>
+          </div>
+        `
+      },
+
+      // --- SOAL URAIAN (26 - 30) ---
+      {
+        id: 26,
+        type: 'URAIAN',
+        label: 'Uraian No. 1',
+        question: 'Di sebuah warung, harga 3 kg beras dan 2 kg gula adalah Rp62.000,00. Sementara itu, harga 2 kg beras dan 3 kg gula adalah Rp58.000,00. Tentukan harga 1 kg beras dan 1 kg gula.',
+        shortAnswer: 'Harga 1 kg beras = Rp14.000,00 dan harga 1 kg gula = Rp10.000,00.',
+        explanation: `
+          <p>Misalkan harga 1 kg beras = <em>x</em> dan harga 1 kg gula = <em>y</em>.</p>
+          <div class="mt-1.5 font-mono text-xs bg-white/80 p-2.5 rounded-lg border border-amber-200 space-y-1">
+            <div>(1) 3x + 2y = 62.000</div>
+            <div>(2) 2x + 3y = 58.000</div>
+            <div class="pt-1 font-sans font-semibold text-slate-700">Jumlahkan persamaan (1) dan (2):</div>
+            <div>5x + 5y = 120.000  (bagi 5)</div>
+            <div>x + y = 24.000 &rarr; y = 24.000 &minus; x</div>
+            <div class="pt-1 font-sans font-semibold text-slate-700">Substitusikan ke persamaan (1):</div>
+            <div>3x + 2(24.000 &minus; x) = 62.000</div>
+            <div>3x + 48.000 &minus; 2x = 62.000</div>
+            <div>x = 62.000 &minus; 48.000 = <strong>14.000</strong></div>
+            <div class="pt-1">Maka y = 24.000 &minus; 14.000 = <strong>10.000</strong></div>
+          </div>
+          <p class="mt-1.5">Jadi, harga 1 kg beras adalah <strong>Rp14.000,00</strong> dan harga 1 kg gula adalah <strong>Rp10.000,00</strong>.</p>
+        `
+      },
+      {
+        id: 27,
+        type: 'URAIAN',
+        label: 'Uraian No. 2',
+        question: 'Sebuah akuarium berbentuk balok memiliki panjang 80 cm dan lebar 50 cm. Volume akuarium tersebut adalah 100.000 cm<sup>3</sup>. Tentukan tinggi akuarium tersebut.',
+        svg: SVG_ASSETS.u2,
+        shortAnswer: 'Tinggi akuarium adalah 25 cm.',
+        explanation: `
+          <p>Diketahui: <em>p</em> = 80 cm, <em>l</em> = 50 cm, dan <em>V</em> = 100.000 cm<sup>3</sup>.</p>
+          <div class="mt-1.5 font-mono text-xs bg-white/80 p-2.5 rounded-lg border border-amber-200 space-y-1">
+            <div>V = p &times; l &times; t</div>
+            <div>100.000 = 80 &times; 50 &times; t</div>
+            <div>100.000 = 4.000 &times; t</div>
+            <div>t = <span class="frac"><span>100.000</span><span>4.000</span></span> = <strong>25 cm</strong></div>
+          </div>
+          <p class="mt-1.5">Jadi, tinggi akuarium tersebut adalah <strong>25 cm</strong>.</p>
+        `
+      },
+      {
+        id: 28,
+        type: 'URAIAN',
+        label: 'Uraian No. 3',
+        question: 'Perhatikan gambar lingkaran berpusat di O. Jika &ang;POQ = 120&deg; dan panjang OP = 7 cm, tentukan luas juring POQ! (&pi; = <span class="frac"><span>22</span><span>7</span></span>)',
+        svg: SVG_ASSETS.u3,
+        shortAnswer: 'Luas juring POQ adalah 51,33 cm² (atau 154/3 cm²).',
+        explanation: `
+          <p>Diketahui: jari-jari <em>r</em> = OP = 7 cm, sudut pusat &alpha; = 120&deg;, &pi; = 22/7.</p>
+          <div class="mt-1.5 font-mono text-xs bg-white/80 p-2.5 rounded-lg border border-amber-200 space-y-1">
+            <div>Luas juring POQ = <span class="frac"><span>&alpha;</span><span>360&deg;</span></span> &times; &pi; &times; r<sup>2</sup></div>
+            <div>Luas = <span class="frac"><span>120&deg;</span><span>360&deg;</span></span> &times; <span class="frac"><span>22</span><span>7</span></span> &times; 7 &times; 7</div>
+            <div>Luas = <span class="frac"><span>1</span><span>3</span></span> &times; 22 &times; 7</div>
+            <div>Luas = <span class="frac"><span>154</span><span>3</span></span> = <strong>51,33 cm<sup>2</sup></strong></div>
+          </div>
+        `
+      },
+      {
+        id: 29,
+        type: 'URAIAN',
+        label: 'Uraian No. 4',
+        question: 'Sebuah bola voli memiliki diameter 21 cm. Hitunglah luas permukaan bola voli tersebut! (&pi; = <span class="frac"><span>22</span><span>7</span></span>)',
+        shortAnswer: 'Luas permukaan bola voli adalah 1.386 cm².',
+        explanation: `
+          <p>Diketahui: diameter <em>d</em> = 21 cm (jari-jari <em>r</em> = 21/2 cm), &pi; = 22/7.</p>
+          <div class="mt-1.5 font-mono text-xs bg-white/80 p-2.5 rounded-lg border border-amber-200 space-y-1">
+            <div>Luas permukaan bola = 4 &times; &pi; &times; r<sup>2</sup> = &pi; &times; d<sup>2</sup></div>
+            <div>L = <span class="frac"><span>22</span><span>7</span></span> &times; 21 &times; 21</div>
+            <div>L = 22 &times; 3 &times; 21</div>
+            <div>L = 66 &times; 21 = <strong>1.386 cm<sup>2</sup></strong></div>
+          </div>
+        `
+      },
+      {
+        id: 30,
+        type: 'URAIAN',
+        label: 'Uraian No. 5',
+        question: 'Sebuah tenda pesta tersusun dari tabung pada bagian bawah dan kerucut pada bagian atas. Tenda memiliki diameter alas 12 m, tinggi dinding (tabung) 5 m, dan tinggi atap (kerucut) 3 m. Tentukan volume seluruh tenda tersebut! (&pi; = <span class="frac"><span>22</span><span>7</span></span>)',
+        svg: SVG_ASSETS.u5,
+        shortAnswer: 'Volume seluruh tenda adalah 678,86 m³ (atau 4.752/7 m³).',
+        explanation: `
+          <p>Diketahui: diameter <em>d</em> = 12 m &rarr; jari-jari <em>r</em> = 6 m, tinggi tabung <em>t<sub>1</sub></em> = 5 m, tinggi kerucut <em>t<sub>2</sub></em> = 3 m.</p>
+          <div class="mt-1.5 font-mono text-xs bg-white/80 p-2.5 rounded-lg border border-amber-200 space-y-1.5">
+            <div>1. Volume Tabung (V<sub>1</sub>):</div>
+            <div>&nbsp;&nbsp;&nbsp;V<sub>1</sub> = &pi; &times; r<sup>2</sup> &times; t<sub>1</sub> = <span class="frac"><span>22</span><span>7</span></span> &times; 6<sup>2</sup> &times; 5 = <span class="frac"><span>3.960</span><span>7</span></span> m<sup>3</sup> (&approx; 565,71 m<sup>3</sup>)</div>
+            <div>2. Volume Kerucut (V<sub>2</sub>):</div>
+            <div>&nbsp;&nbsp;&nbsp;V<sub>2</sub> = <span class="frac"><span>1</span><span>3</span></span> &times; &pi; &times; r<sup>2</sup> &times; t<sub>2</sub> = <span class="frac"><span>1</span><span>3</span></span> &times; <span class="frac"><span>22</span><span>7</span></span> &times; 36 &times; 3 = <span class="frac"><span>792</span><span>7</span></span> m<sup>3</sup> (&approx; 113,14 m<sup>3</sup>)</div>
+            <div class="border-t border-amber-300 pt-1">3. Volume Total Tenda:</div>
+            <div>&nbsp;&nbsp;&nbsp;V<sub>total</sub> = <span class="frac"><span>3.960</span><span>7</span></span> + <span class="frac"><span>792</span><span>7</span></span> = <span class="frac"><span>4.752</span><span>7</span></span> m<sup>3</sup> &approx; <strong>678,86 m<sup>3</sup></strong></div>
+          </div>
+        `
+      }
+    ];
+
+    /**
+     * State Aplikasi
+     */
+    const state = {
+      currentIndex: 0,
+      selectedOptions: {}, // { [questionId]: 'A' | 'B' | 'C' | 'D' }
+      revealedExplanation: {} // { [questionId]: boolean }
+    };
+
+    // Referensi Elemen DOM
+    const questionCard = document.getElementById('questionCard');
+    const questionScrollArea = document.getElementById('questionScrollArea');
+    const badgeType = document.getElementById('badgeType');
+    const questionProgressText = document.getElementById('questionProgressText');
+    const headerCounter = document.getElementById('headerCounter');
+    const progressBar = document.getElementById('progressBar');
+    const miniScore = document.getElementById('miniScore');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const nextBtnLabel = document.getElementById('nextBtnLabel');
+
+    const gridModal = document.getElementById('gridModal');
+    const openGridBtn = document.getElementById('openGridBtn');
+    const closeGridBtn = document.getElementById('closeGridBtn');
+    const pgGridContainer = document.getElementById('pgGridContainer');
+    const uraianGridContainer = document.getElementById('uraianGridContainer');
+    const modalScoreText = document.getElementById('modalScoreText');
+    const resetAllBtn = document.getElementById('resetAllBtn');
+
+    const summaryModal = document.getElementById('summaryModal');
+    const finalScoreValue = document.getElementById('finalScoreValue');
+    const finalGradeText = document.getElementById('finalGradeText');
+    const closeSummaryBtn = document.getElementById('closeSummaryBtn');
+    const restartFromSummaryBtn = document.getElementById('restartFromSummaryBtn');
+    const toastMsg = document.getElementById('toastMsg');
+
+    /**
+     * Menampilkan notifikasi toast singkat
+     */
+    let toastTimer = null;
+    function showToast(message) {
+      toastMsg.textContent = message;
+      toastMsg.classList.remove('opacity-0');
+      toastMsg.classList.add('opacity-100');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastMsg.classList.remove('opacity-100');
+        toastMsg.classList.add('opacity-0');
+      }, 1800);
+    }
+
+    /**
+     * Menghitung jumlah jawaban PG yang benar
+     */
+    function calculatePgScore() {
+      let correctCount = 0;
+      for (let i = 0; i < 25; i++) {
+        const q = QUESTIONS[i];
+        if (state.selectedOptions[q.id] === q.answer) {
+          correctCount++;
+        }
+      }
+      return correctCount;
+    }
+
+    /**
+     * Memperbarui tampilan skor di header dan modal
+     */
+    function updateScoreUI() {
+      const score = calculatePgScore();
+      miniScore.textContent = `Skor PG: ${score}/25`;
+      modalScoreText.innerHTML = `${score} Benar <span class="text-xs font-normal text-slate-500">dari 25 soal</span>`;
+    }
+
+    /**
+     * Merender soal aktif pada halaman 9:16
+     */
+    function renderCurrentQuestion() {
+      const q = QUESTIONS[state.currentIndex];
+      const total = QUESTIONS.length;
+      const userChoice = state.selectedOptions[q.id];
+      const isRevealed = !!state.revealedExplanation[q.id];
+
+      // Update Header & Progress
+      headerCounter.textContent = `${q.id}/${total}`;
+      questionProgressText.textContent = `Soal ${q.id} dari ${total}`;
+      progressBar.style.width = `${(q.id / total) * 100}%`;
+
+      if (q.type === 'PG') {
+        badgeType.className = 'px-2.5 py-0.5 rounded-full font-bold bg-blue-100 text-blue-700';
+      } else {
+        badgeType.className = 'px-2.5 py-0.5 rounded-full font-bold bg-purple-100 text-purple-700';
+      }
+      badgeType.textContent = q.label;
+
+      // Update Tombol Navigasi
+      prevBtn.disabled = state.currentIndex === 0;
+      if (state.currentIndex === total - 1) {
+        nextBtnLabel.textContent = 'Selesai';
+        nextBtn.className = 'flex-1 flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl font-semibold text-sm bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm active:scale-95 transition';
+      } else {
+        nextBtnLabel.textContent = 'Selanjutnya';
+        nextBtn.className = 'flex-1 flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl font-semibold text-sm bg-blue-600 hover:bg-blue-700 text-white shadow-sm active:scale-95 transition';
+      }
+
+      // Susun HTML Kartu Soal
+      let html = `
+        <div class="bg-white rounded-2xl p-4 shadow-xs border border-slate-200/80 space-y-3">
+          ${q.svg ? q.svg : ''}
+          <div class="text-[15px] leading-relaxed text-slate-800 font-medium">
+            ${q.question}
+          </div>
+        </div>
+      `;
+
+      // Opsi Pilihan Ganda (jika tipe PG)
+      if (q.type === 'PG') {
+        html += `<div class="space-y-2.5" id="optionsList">`;
+        q.options.forEach((opt) => {
+          const isSelected = userChoice === opt.key;
+          const isCorrectKey = opt.key === q.answer;
+          const showAnswerState = !!userChoice || isRevealed;
+
+          let btnStyle = 'bg-white border-slate-200 text-slate-700 hover:border-blue-400 hover:bg-blue-50/40';
+          let badgeStyle = 'bg-slate-100 text-slate-700 border-slate-300';
+          let statusIcon = '';
+
+          if (showAnswerState) {
+            if (isCorrectKey) {
+              btnStyle = 'bg-emerald-50 border-emerald-500 text-emerald-950 ring-1 ring-emerald-500';
+              badgeStyle = 'bg-emerald-600 text-white border-emerald-600';
+              statusIcon = `<span class="ml-auto text-xs font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full shrink-0">✓ Benar</span>`;
+            } else if (isSelected && !isCorrectKey) {
+              btnStyle = 'bg-rose-50 border-rose-500 text-rose-950 ring-1 ring-rose-500';
+              badgeStyle = 'bg-rose-600 text-white border-rose-600';
+              statusIcon = `<span class="ml-auto text-xs font-bold text-rose-700 bg-rose-100 px-2 py-0.5 rounded-full shrink-0">✕ Salah</span>`;
+            } else {
+              btnStyle = 'bg-white/70 border-slate-200 text-slate-500';
+            }
+          }
+
+          html += `
+            <button
+              type="button"
+              data-option="${opt.key}"
+              class="option-btn w-full text-left p-3 rounded-2xl border-2 transition-all active:scale-[0.99] flex items-center gap-3 shadow-2xs ${btnStyle}"
+            >
+              <span class="w-8 h-8 rounded-xl border flex items-center justify-center font-bold text-sm shrink-0 ${badgeStyle}">
+                ${opt.key}
+              </span>
+              <span class="text-sm font-medium leading-snug">${opt.text}</span>
+              ${statusIcon}
+            </button>
+          `;
+        });
+        html += `</div>`;
+      }
+
+      // Tombol "Lihat Jawaban & Pembahasan"
+      html += `
+        <div class="pt-1">
+          <button
+            id="toggleExplanationBtn"
+            type="button"
+            class="w-full py-3 px-4 rounded-2xl font-bold text-sm flex items-center justify-center gap-2 transition active:scale-[0.98] shadow-xs border ${
+              isRevealed
+                ? 'bg-amber-500 hover:bg-amber-600 text-white border-amber-500'
+                : 'bg-amber-50 hover:bg-amber-100 text-amber-800 border-amber-300'
+            }"
+          >
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+            </svg>
+            <span>${isRevealed ? 'Sembunyikan Jawaban & Pembahasan' : 'Lihat Jawaban & Pembahasan'}</span>
+          </button>
+        </div>
+      `;
+
+      // Panel Kunci Jawaban & Pembahasan (Jika dibuka)
+      if (isRevealed) {
+        const answerBanner = q.type === 'PG'
+          ? `Kunci Jawaban: <span class="inline-flex items-center justify-center px-2.5 py-0.5 rounded-lg bg-emerald-600 text-white font-extrabold ml-1">${q.answer}</span>`
+          : `Jawaban Akhir: <span class="font-bold text-emerald-800">${q.shortAnswer}</span>`;
+
+        html += `
+          <div id="explanationBox" class="math-step rounded-2xl p-4 shadow-xs space-y-2.5 text-slate-800 animate-slide">
+            <div class="flex items-center justify-between border-b border-amber-200 pb-2">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-amber-800 flex items-center gap-1.5">
+                📖 Kunci &amp; Pembahasan
+              </span>
+              <span class="text-xs font-semibold text-slate-700">${answerBanner}</span>
+            </div>
+            <div class="text-[13.5px] leading-relaxed text-slate-700">
+              ${q.explanation}
+            </div>
+          </div>
+        `;
+      }
+
+      // Render ulang kartu dengan animasi bersih
+      questionCard.classList.remove('animate-slide');
+      void questionCard.offsetWidth; // trigger reflow
+      questionCard.innerHTML = html;
+      questionCard.classList.add('animate-slide');
+
+      // Pasang event listener untuk opsi PG
+      if (q.type === 'PG') {
+        document.querySelectorAll('.option-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const chosenKey = btn.getAttribute('data-option');
+            state.selectedOptions[q.id] = chosenKey;
+            updateScoreUI();
+            renderCurrentQuestion();
+            if (chosenKey === q.answer) {
+              showToast('Jawabanmu Benar! 🎉');
+            } else {
+              showToast(`Kurang tepat. Kunci: ${q.answer}`);
+            }
+          });
+        });
+      }
+
+      // Pasang event listener untuk tombol Lihat Jawaban & Pembahasan
+      const toggleBtn = document.getElementById('toggleExplanationBtn');
+      if (toggleBtn) {
+        toggleBtn.addEventListener('click', () => {
+          state.revealedExplanation[q.id] = !state.revealedExplanation[q.id];
+          renderCurrentQuestion();
+          if (state.revealedExplanation[q.id]) {
+            setTimeout(() => {
+              const expBox = document.getElementById('explanationBox');
+              if (expBox) {
+                expBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+              }
+            }, 60);
+          }
+        });
+      }
+    }
+
+    /**
+     * Merender Grid Daftar Nomor Soal (1-30) di Modal
+     */
+    function renderGridModal() {
+      pgGridContainer.innerHTML = '';
+      uraianGridContainer.innerHTML = '';
+
+      QUESTIONS.forEach((q, idx) => {
+        const isCurrent = idx === state.currentIndex;
+        const userChoice = state.selectedOptions[q.id];
+        const isRevealed = !!state.revealedExplanation[q.id];
+
+        let cellClass = 'bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200';
+        if (q.type === 'PG' && userChoice) {
+          if (userChoice === q.answer) {
+            cellClass = 'bg-emerald-500 text-white border-emerald-600';
+          } else {
+            cellClass = 'bg-rose-500 text-white border-rose-600';
+          }
+        } else if (isRevealed) {
+          cellClass = 'bg-amber-400 text-slate-900 border-amber-500';
+        }
+
+        if (isCurrent) {
+          cellClass += ' ring-2 ring-blue-600 ring-offset-1 font-extrabold';
+        }
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `h-10 rounded-xl border text-xs font-bold transition active:scale-95 flex items-center justify-center ${cellClass}`;
+        btn.textContent = q.type === 'PG' ? `${q.id}` : `U${q.id - 25}`;
+        btn.title = q.label;
+
+        btn.addEventListener('click', () => {
+          state.currentIndex = idx;
+          questionScrollArea.scrollTop = 0;
+          renderCurrentQuestion();
+          closeGridModal();
+        });
+
+        if (q.type === 'PG') {
+          pgGridContainer.appendChild(btn);
+        } else {
+          uraianGridContainer.appendChild(btn);
+        }
+      });
+    }
+
+    function openGridModal() {
+      renderGridModal();
+      gridModal.classList.remove('hidden');
+      gridModal.classList.add('flex');
+    }
+
+    function closeGridModal() {
+      gridModal.classList.add('hidden');
+      gridModal.classList.remove('flex');
+    }
+
+    function showSummaryModal() {
+      const score = calculatePgScore();
+      const grade = Math.round((score / 25) * 100);
+      finalScoreValue.textContent = `${score} / 25`;
+      finalGradeText.textContent = `Nilai Pilihan Ganda: ${grade}`;
+      summaryModal.classList.remove('hidden');
+      summaryModal.classList.add('flex');
+    }
+
+    function closeSummaryModal() {
+      summaryModal.classList.add('hidden');
+      summaryModal.classList.remove('flex');
+    }
+
+    function resetPractice() {
+      state.currentIndex = 0;
+      state.selectedOptions = {};
+      state.revealedExplanation = {};
+      questionScrollArea.scrollTop = 0;
+      updateScoreUI();
+      renderCurrentQuestion();
+      closeGridModal();
+      closeSummaryModal();
+      showToast('Latihan diulang dari Soal No. 1');
+    }
+
+    // Event Listeners Navigasi & Modal
+    prevBtn.addEventListener('click', () => {
+      if (state.currentIndex > 0) {
+        state.currentIndex--;
+        questionScrollArea.scrollTop = 0;
+        renderCurrentQuestion();
+      }
+    });
+
+    nextBtn.addEventListener('click', () => {
+      if (state.currentIndex < QUESTIONS.length - 1) {
+        state.currentIndex++;
+        questionScrollArea.scrollTop = 0;
+        renderCurrentQuestion();
+      } else {
+        showSummaryModal();
+      }
+    });
+
+    openGridBtn.addEventListener('click', openGridModal);
+    closeGridBtn.addEventListener('click', closeGridModal);
+    gridModal.addEventListener('click', (e) => {
+      if (e.target === gridModal) closeGridModal();
+    });
+
+    resetAllBtn.addEventListener('click', resetPractice);
+    closeSummaryBtn.addEventListener('click', closeSummaryModal);
+    restartFromSummaryBtn.addEventListener('click', resetPractice);
+
+    // Navigasi Keyboard (Panah Kiri / Kanan)
+    document.addEventListener('keydown', (e) => {
+      if (!gridModal.classList.contains('hidden') || !summaryModal.classList.contains('hidden')) return;
+      if (e.key === 'ArrowRight') {
+        nextBtn.click();
+      } else if (e.key === 'ArrowLeft') {
+        prevBtn.click();
+      }
+    });
+
+    // Navigasi Swipe Sentuh (Geser Kiri/Kanan di layar ponsel)
+    let touchStartX = 0;
+    let touchStartY = 0;
+    questionScrollArea.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+      touchStartY = e.changedTouches[0].screenY;
+    }, { passive: true });
+
+    questionScrollArea.addEventListener('touchend', (e) => {
+      const dx = e.changedTouches[0].screenX - touchStartX;
+      const dy = e.changedTouches[0].screenY - touchStartY;
+      // Pastikan gerakan horizontal dominan dan cukup jauh
+      if (Math.abs(dx) > 65 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+        if (dx < 0 && state.currentIndex < QUESTIONS.length - 1) {
+          state.currentIndex++;
+          questionScrollArea.scrollTop = 0;
+          renderCurrentQuestion();
+        } else if (dx > 0 && state.currentIndex > 0) {
+          state.currentIndex--;
+          questionScrollArea.scrollTop = 0;
+          renderCurrentQuestion();
+        }
+      }
+    }, { passive: true });
+
+    // Inisialisasi Awal
+    updateScoreUI();
+    renderCurrentQuestion();
+  </script>
+</body>
+</html>
